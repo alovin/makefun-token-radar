@@ -1,0 +1,115 @@
+/* Token Launch Radar — dark terminal theme.
+   Palette: near-black blue ground, phosphor green for value, amber for
+   watchlist flags, red only for negative momentum. Monospace numerals so
+   columns of money line up; system sans for names. No webfonts, no network. */
+:root{
+  --bg:#070b12; --panel:#0c121d; --panel2:#101827; --line:#1c2940;
+  --ink:#dbe6f5; --dim:#8496b3; --faint:#54657f;
+  --green:#3ddc97; --green-dim:#1d5c43; --amber:#ffb454; --red:#ff6b6b;
+  --cyan:#57c7ff; --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.45 -apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif}
+body{padding:18px 22px 14px;max-width:1560px;margin:0 auto}
+a{color:var(--cyan)}
+
+/* header */
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  border-bottom:2px solid var(--green-dim);padding-bottom:12px}
+.brand{display:flex;gap:14px;align-items:center}
+.mark{width:46px;height:46px;border:2px solid var(--green);border-radius:50%;
+  position:relative;flex:none;background:
+  radial-gradient(circle at 50% 50%,transparent 0 30%,rgba(61,220,151,.14) 31% 32%,transparent 33%),
+  radial-gradient(circle at 50% 50%,transparent 0 62%,rgba(61,220,151,.2) 63% 64%,transparent 65%)}
+.mark span{position:absolute;left:50%;top:50%;width:50%;height:2px;background:var(--green);
+  transform-origin:left center;transform:rotate(-38deg)}
+.mark::after{content:"";position:absolute;left:calc(50% - 3px);top:calc(50% - 3px);
+  width:6px;height:6px;border-radius:50%;background:var(--green)}
+h1{margin:0;font-size:30px;letter-spacing:.14em;font-weight:800}
+.sub{margin:2px 0 0;color:var(--dim);font-size:13.5px;max-width:640px}
+.stats{display:flex;gap:10px;flex:none}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:8px 14px;text-align:right;min-width:104px}
+.stat b{display:block;font:700 20px var(--mono);color:var(--green)}
+.stat span{font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+
+/* method strip */
+.method{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.method .step{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:7px 12px;font-size:12.5px;color:var(--dim)}
+.method .step b{color:var(--ink);font-family:var(--mono);font-weight:700}
+.method .formula{border-color:var(--green-dim);color:var(--ink)}
+.method .formula b{color:var(--green)}
+
+/* controls */
+.controls{display:flex;gap:14px;align-items:flex-end;margin:12px 0;flex-wrap:wrap}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.controls input,.controls select{background:var(--panel2);border:1px solid var(--line);
+  color:var(--ink);border-radius:6px;padding:8px 10px;font-size:13.5px;min-width:150px}
+.controls .search input{min-width:250px}
+.controls input:focus,.controls select:focus{outline:2px solid var(--green-dim)}
+.count{margin-left:auto;font:600 13px var(--mono);color:var(--dim);padding-bottom:8px}
+
+/* layout */
+main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(350px,1fr);gap:16px;align-items:start}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);
+  background:var(--panel2);white-space:nowrap}
+th.r,td.r{text-align:right}
+tbody td{padding:7px 9px;border-bottom:1px solid #121c2c;white-space:nowrap;
+  font-family:var(--mono);font-size:12.5px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#111c2e}
+tbody tr.sel{background:#12283a;box-shadow:inset 3px 0 0 var(--green)}
+td.rank{color:var(--faint);font-weight:700}
+td.name{font-family:inherit;font-weight:650;font-size:14px}
+td.name .flag{color:var(--amber);font-size:11px;margin-left:6px;letter-spacing:.06em}
+td.name .chains{display:block;font:11px var(--mono);color:var(--faint);font-weight:400}
+td.cat{font-family:inherit;color:var(--dim)}
+td.val{color:var(--green);font-weight:700;font-size:14px}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--faint)}
+.bar{display:inline-block;vertical-align:middle;width:40px;height:7px;border-radius:4px;
+  background:#16233a;overflow:hidden;margin-right:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-dim),var(--green))}
+.score{font:600 12px var(--mono);color:var(--dim)}
+.empty{padding:28px;text-align:center;color:var(--dim)}
+
+/* detail */
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px;position:sticky;top:14px}
+.detail .kicker{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.detail h2{margin:3px 0 2px;font-size:24px;line-height:1.15}
+.detail .meta{color:var(--dim);font-size:13px;margin-bottom:12px}
+.detail .big{font:800 34px var(--mono);color:var(--green);line-height:1}
+.detail .biglab{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:3px 0 12px}
+.math{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;font:12.5px/1.9 var(--mono);color:var(--dim)}
+.math b{color:var(--ink);float:right}
+.math .tot{border-top:1px solid var(--line);color:var(--ink)}
+.math .tot b{color:var(--green)}
+.detail h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  margin:16px 0 8px}
+ol.farm{margin:0;padding-left:20px}
+ol.farm li{margin:0 0 8px;font-size:13px;color:var(--ink)}
+ol.farm li::marker{color:var(--green);font-family:var(--mono);font-weight:700}
+.comps{font-size:12.5px;color:var(--dim)}
+.comps b{color:var(--cyan);font-weight:600}
+.live{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.live table{font-size:12px}
+.live td{padding:4px 8px;border-bottom:1px solid #121c2c}
+.live td:first-child{font-family:inherit}
+
+footer{display:flex;justify-content:space-between;gap:28px;margin-top:14px;
+  padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
+footer .risk{max-width:760px;text-align:right}
+
+@media (max-width:980px){
+  main{grid-template-columns:1fr}
+  .detail{position:static}
+  header{flex-direction:column;align-items:flex-start}
+  td.cat,th.cat{display:none}
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>TOKEN LAUNCH RADAR</h1>
+      <p class="sub">Protocols that record no token yet, ranked by what a launch could be worth — valued from the market's own comps.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="method" id="method"></section>
+
+<nav class="controls" aria-label="Board controls">
+  <label class="search"><span>Search</span><input id="q" type="search" placeholder="protocol, category, chain…"></label>
+  <label><span>Category</span><select id="cat"></select></label>
+  <label><span>Chain</span><select id="chain"></select></label>
+  <label><span>Universe</span>
+    <select id="universe">
+      <option value="all">Watchlist + early radar</option>
+      <option value="watch">Watchlist only ($50M+)</option>
+      <option value="early">Early radar only</option>
+    </select>
+  </label>
+  <label><span>Sort</span>
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7d momentum</option>
+      <option value="score">Signal score</option>
+      <option value="age">Longest running</option>
+    </select>
+  </label>
+  <div class="count" id="count"></div>
+</nav>
+
+<main>
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead><tr>
+        <th class="r">#</th><th>Protocol</th><th>Category</th><th class="r">TVL</th>
+        <th class="r">7d</th><th class="r">Comp ×</th><th class="r">Implied value</th>
+        <th>Signal</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocols match — widen the filters.</p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer>
+  <span id="source"></span>
+  <span class="risk">Intelligence only, not financial advice. Implied value is this board's model claim, not a prediction that a token will launch; farming can lose the capital put in. Verify every step on the protocol's own site.</span>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
